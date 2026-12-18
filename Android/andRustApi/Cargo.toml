@@ -1,0 +1,31 @@
+[package]
+name = "and"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "and"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "and_preview"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.31", features = ["android-native-activity"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+winit = { version = "0.30", features = ["android-native-activity"] }
+
+[package.metadata.android]
+package = "com.seuusuario.meuapp"
+label = "Hello Android"
+build_targets = ["aarch64-linux-android"]
+
+[package.metadata.android.sdk]
+min_sdk_version = 24
+target_sdk_version = 34
+
+[package.metadata.android.signing.release]
+path = "release.keystore"
+keystore_password = "android"
