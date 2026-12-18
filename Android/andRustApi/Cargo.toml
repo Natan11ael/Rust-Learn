@@ -1,6 +1,6 @@
 [package]
 name = "and"
-version = "0.1.0"
+version = "0.0.0"
 edition = "2024"
 
 [lib]
@@ -16,6 +16,13 @@ eframe = { version = "0.31", features = ["android-native-activity"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
 winit = { version = "0.30", features = ["android-native-activity"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
 
 [package.metadata.android]
 package = "com.seuusuario.meuapp"
